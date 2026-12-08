@@ -4,10 +4,14 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    groups:
-      dependencias:
-        patterns: ["*"]
-        update-types: [minor, patch]
+    # Carência: só propõe versões publicadas há pelo menos 7 dias. É a janela em que
+    # pacotes comprometidos costumam ser descobertos e retirados do npm. Atualizações
+    # de segurança não esperam. Sem "groups", para nenhum agrupamento furar a carência.
+    cooldown:
+      default-days: 7
+      semver-major-days: 7
+      semver-minor-days: 7
+      semver-patch-days: 7
     # Majors que ainda não instalam ou exigem migração planejada:
     # - eslint 10: eslint-plugin-react ainda só aceita até o eslint 9
     # - react-dom 19: precisa subir react, react-dom e os tipos juntos
@@ -24,3 +28,5 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
