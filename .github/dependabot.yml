@@ -8,6 +8,18 @@ updates:
       dependencias:
         patterns: ["*"]
         update-types: [minor, patch]
+    # Majors que ainda não instalam ou exigem migração planejada:
+    # - eslint 10: eslint-plugin-react ainda só aceita até o eslint 9
+    # - react-dom 19: precisa subir react, react-dom e os tipos juntos
+    ignore:
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
